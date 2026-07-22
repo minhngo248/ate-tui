@@ -7,8 +7,8 @@ import (
 	"sync"
 	"time"
 
-	"ate-tui/internal/ateclient"
-	"ate-tui/internal/model"
+	"github.com/minhngo248/ate-tui/internal/ateclient"
+	"github.com/minhngo248/ate-tui/internal/model"
 
 	"github.com/gdamore/tcell/v2"
 	"github.com/rivo/tview"

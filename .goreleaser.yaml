@@ -1,0 +1,42 @@
+version: 2
+
+project_name: ate-tui
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: ate-tui
+    main: .
+    binary: ate-tui
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w
+      - -X github.com/minhngo248/ate-tui/internal/version.Version={{ .Version }}
+      - -X github.com/minhngo248/ate-tui/internal/version.Commit={{ .Commit }}
+      - -X github.com/minhngo248/ate-tui/internal/version.Date={{ .Date }}
+
+archives:
+  - formats: [tar.gz]
+    name_template: >-
+      {{ .ProjectName }}_
+      {{- .Os }}_
+      {{- .Arch }}
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  sort: asc

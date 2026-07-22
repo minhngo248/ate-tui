@@ -8,12 +8,18 @@ import (
 	"path/filepath"
 	"runtime"
 
-	"ate-tui/internal/ateclient"
-	"ate-tui/internal/config"
-	"ate-tui/internal/ui"
+	"github.com/minhngo248/ate-tui/internal/ateclient"
+	"github.com/minhngo248/ate-tui/internal/config"
+	"github.com/minhngo248/ate-tui/internal/ui"
+	"github.com/minhngo248/ate-tui/internal/version"
 )
 
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == "version" {
+		fmt.Println(version.String())
+		return
+	}
+
 	_, sourceFile, _, ok := runtime.Caller(0)
 	if !ok {
 		fmt.Fprintln(os.Stderr, "config error: cannot locate ate-tui source directory")

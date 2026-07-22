@@ -1,4 +1,4 @@
-module ate-tui
+module github.com/minhngo248/ate-tui
 
 go 1.26.3
 
